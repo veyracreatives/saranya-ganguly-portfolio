@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saranya Ganguly pattern art</title>
 <meta name="claude:search" content="An interactive page-by-page portfolio of an artist's black-and-white pattern drawings. Visitors draw to uncover the cover art, shine a torch over a Durga drawing, spin a mandala, drag calendar photos around a desk, magnify linework, and draw their own mirrored mandala. Monochrome art-book look with one vermilion accent; swipe on phones, arrows or wheel on desktop, like an interactive lookbook or monograph.">
-<meta name="description" content="Pattern art by Saranya Ganguly: an interactive portfolio of black-and-white drawings, mandalas, Durga, a hand-painted vase, Calendar 2025, bookmarks and more.">
+<meta name="description" content="Pattern art by Saranya Ganguly: an interactive portfolio of black-and-white drawings, mandalas, Durga, a patterned vase, Calendar 2025, bookmarks and more.">
 <meta property="og:title" content="Pattern Art by Saranya Ganguly">
 <meta property="og:description" content="An interactive portfolio of black-and-white pattern artworks.">
-<meta property="og:image" content="a/mandala.jpg">
+<meta property="og:image" content="https://veyracreatives.github.io/saranya-ganguly-portfolio/a/mandala.jpg">
 <meta name="theme-color" content="#0d0d0d">
-<link rel="preload" as="image" href="a/cover-3.jpg">
+<link rel="preload" as="image" href="a/cover.webp" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -29,6 +29,9 @@ button{font:inherit;color:inherit}
 :focus-visible{outline:3px solid var(--red);outline-offset:3px}
 [data-v]{cursor:zoom-in}
 
+img[data-src]:not(.ok){visibility:hidden}
+.pg.wait::after{content:"Loading the drawing";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;background:var(--ink);color:var(--paper);font-size:14px;padding:10px 18px;border-radius:999px;animation:blink 1.4s ease-in-out infinite}
+.dark.wait::after,.vase.wait::after{background:var(--paper);color:var(--ink)}
 /* book + pages */
 .book{position:fixed;inset:0;overflow:hidden;counter-reset:pg}
 .pg{position:absolute;inset:0;overflow:hidden;background:var(--paper);padding:calc(var(--g) + 8px) var(--g) calc(var(--bar) + var(--g)*.5);visibility:hidden;counter-increment:pg}
@@ -57,7 +60,7 @@ button{font:inherit;color:inherit}
 /* tilt cards with light glare */
 .tilt{position:relative;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .5s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
 .tilt.act{transition:transform .08s linear}
-.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.45),transparent 45%);opacity:var(--go,0);transition:opacity .4s;mix-blend-mode:soft-light}
+.tilt::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.45),transparent 45%);opacity:calc(var(--go,0)*.4);transition:opacity .4s}
 
 /* chrome */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:20;height:var(--bar);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 var(--g) env(safe-area-inset-bottom);pointer-events:none;color:var(--bc,#0d0d0d);transition:color .4s}
@@ -76,6 +79,7 @@ button{font:inherit;color:inherit}
 .swipe{position:fixed;left:50%;top:44%;transform:translateX(-50%);z-index:21;background:var(--ink);color:var(--paper);font-size:13px;padding:8px 14px;border-radius:999px;pointer-events:none;opacity:0;transition:opacity .4s;white-space:nowrap}
 .swipe.show{opacity:1}
 @media(max-width:760px){.hintk{display:none}.bar .who{font-size:15px}}
+@media(orientation:portrait),(max-width:760px){.swipe{top:96px}}
 @media(max-width:420px){.bar .who{display:none}.mus{margin-left:0}}
 
 /* custom cursor */
@@ -88,7 +92,7 @@ button{font:inherit;color:inherit}
 
 /* 1 cover: draw to uncover */
 .cover{padding:0;background:var(--paper)}
-.cover .art{position:absolute;top:0;bottom:0;right:0;width:56%;background:#fff url(a/cover-3.jpg) center/cover no-repeat}
+.cover .art{position:absolute;top:0;bottom:0;right:0;width:56%;background:#fff url(a/cover.webp) center/cover no-repeat}
 .cover canvas{position:absolute;top:0;bottom:0;right:0;width:56%;height:100%;touch-action:none;cursor:crosshair}
 @media(orientation:portrait),(max-width:760px){.cover .art,.cover canvas{width:100%}}
 .cover .t{position:absolute;left:var(--g);top:calc(var(--g) + 8px);right:var(--g);bottom:calc(var(--bar) + var(--g)*.5);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;color:var(--ink)}
@@ -162,7 +166,8 @@ button{font:inherit;color:inherit}
 
 /* 6 durga detail parallax */
 .bleed{padding:0}
-.bleed .pan{position:absolute;inset:-8%;transform:translate(var(--px,0),var(--py,0)) scale(1.02);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.bleed .pan{position:absolute;right:var(--g);top:calc(50% - var(--bar)*.4);width:min(896px,64vw,calc((100dvh - var(--bar) - 130px)*1.333));aspect-ratio:4/3;transform:translate(var(--px,0),calc(-50% + var(--py,0px)))}
+@media(orientation:portrait),(max-width:760px){.bleed .pan{width:calc(100% - 2*var(--g));top:42%}}
 .bleed .pan img{width:100%;height:100%;object-fit:cover}
 .bleed .tag{position:absolute;left:var(--g);bottom:calc(var(--bar) + var(--g)*.5);background:var(--paper);color:var(--ink);padding:14px 20px;max-width:min(420px,80%);z-index:2}
 .bleed .tag h3{font-size:clamp(24px,2.6vw,38px)}
@@ -212,7 +217,7 @@ figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(-
 .orn{display:grid;grid-template-rows:auto minmax(0,1fr);gap:var(--g);text-align:center}
 .orn h2{font-size:clamp(36px,5vw,80px);font-weight:400}
 .orn h2 b{font-weight:900}
-.orn .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:var(--g);align-items:center;min-height:0;height:100%}
+.orn .row{display:grid;grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:var(--g);align-items:center;min-height:0;height:100%}
 .orn .row p{color:var(--grey);text-align:left;margin:0;max-width:28ch}
 .orn .row p:last-child{text-align:right;justify-self:end}
 .orn .row .tilt{height:100%}
@@ -263,7 +268,7 @@ figcaption{position:absolute;left:0;bottom:0;background:var(--paper);color:var(-
 .contact a{font-family:var(--serif);font-size:clamp(19px,2.1vw,28px);text-decoration:none;overflow-wrap:anywhere;display:inline-block;transition:transform .2s,color .2s}
 .contact a:hover{color:var(--red)}
 .end .pic{height:100%;position:relative;display:grid;place-items:center}
-.end .pic img{height:100%;width:100%;object-fit:contain;animation:spin 90s linear infinite}
+.end .pic img{height:min(70%,34vw);width:min(70%,34vw);object-fit:contain;animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .fine{font-size:13px;color:var(--mute);margin-top:18px}
 
@@ -351,7 +356,7 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
  .end{grid-template-rows:auto minmax(0,1fr);gap:10px}
  .end h2{font-size:48px}
  .end .pic{order:-1;max-height:30vh;min-height:0}
- .end .pic img{max-height:30vh}
+ .end .pic img{height:28vh;width:28vh;max-height:none}
  .contact li{padding:8px 0}
  .fine{margin-top:10px}
  .contact a{font-size:20px}
@@ -368,6 +373,11 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
 /* PDF / print: every page in order, interactive parts shown at rest */
 @page{size:1440px 900px;margin:0}
 @media print{
+  .card:nth-of-type(1){left:33%!important;top:28%!important;--r:-7deg!important;--s:.8}
+  .card:nth-of-type(2){left:68%!important;top:27%!important;--r:6deg!important;--s:.8}
+  .card:nth-of-type(3){left:36%!important;top:70%!important;--r:5deg!important;--s:.8}
+  .card:nth-of-type(4){left:70%!important;top:68%!important;--r:-5deg!important;--s:.8}
+  .card:nth-of-type(5){left:51%!important;top:49%!important;--r:-2deg!important;--s:.8}
  html,body{height:auto;overflow:visible;background:#fff}
  .bar,.prog,.peek,dialog,.cur,.cur2,.swipe,.noprint,.cover canvas,.cover .ctrls,.pill,.do,.zoomer,.lens,.tools,.badge,.rpm,.mus{display:none!important}
  .book{position:static;overflow:visible}
@@ -402,7 +412,7 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
 
 <section class="pg intro" id="about" aria-label="Introduction">
   <div class="folio">Introduction</div>
-  <div class="ph tilt" data-tilt><img src="a/portrait.jpg" alt="Portrait of Saranya Ganguly"><span class="frame"></span></div>
+  <div class="ph tilt" data-tilt><img data-src="a/portrait.webp" alt="Portrait of Saranya Ganguly"><span class="frame"></span></div>
   <div class="tx">
     <h2>Stories told in <em>patterns</em>, sketches and paint.</h2>
     <div class="body">
@@ -430,12 +440,12 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
 <section class="pg lp" id="detail" aria-label="Look closer">
   <div class="folio">Detailing</div>
   <div>
-    <h2>Look closer.<i>Every line by hand.</i></h2>
+    <h2>Look closer.<i>See every line.</i></h2>
     <p class="do">Move over the drawing, or drag your finger, to magnify.</p>
-    <div class="zoomer" id="zoomer"><button class="pill" data-z="2">2×</button><button class="pill on" data-z="3">3×</button><button class="pill" data-z="5">5×</button></div>
+    <div class="zoomer" id="zoomer"><button class="pill" data-z="2">2×</button><button class="pill on" data-z="3">3×</button><button class="pill" data-z="4">4×</button></div>
   </div>
   <div class="stage" id="stage" data-ng><div class="in">
-    <img src="a/eyes.jpg" alt="Dense black-and-white pattern drawing with eyes, spirals and paisleys" id="lpic">
+    <img data-src="a/eyes.webp" alt="Dense black-and-white pattern drawing with eyes, spirals and paisleys" id="lpic">
     <div class="lens" id="lens" aria-hidden="true"></div>
   </div></div>
 </section>
@@ -444,8 +454,8 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
   <div class="ghost" aria-hidden="true">Durga</div>
   <div class="folio">Durga</div>
   <div class="torch" id="torch" data-ng>
-    <img class="base" src="a/durga.jpg" alt="" aria-hidden="true">
-    <img class="lit" src="a/durga.jpg" alt="Durga, a pattern drawing of the goddess's face in black ink">
+    <img class="base" data-src="a/durga.webp" alt="" aria-hidden="true">
+    <img class="lit" data-src="a/durga.webp" alt="Durga, a pattern drawing of the goddess's face in black ink">
   </div>
   <div class="side">
     <h2>Durga</h2>
@@ -453,17 +463,17 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
       <p>The goddess's gaze, built out of paisleys, rings and mandalas. Move the light to find her eyes.</p>
       <div class="btns"><button class="pill" id="lights"><span class="d"></span>Lights on</button><button class="pill" data-open="durga">View full size</button></div>
       <div class="crops">
-        <img class="tilt" data-tilt src="a/durga-d1.jpg" alt="Durga, close detail 1" data-v="Durga, detailing">
-        <img class="tilt" data-tilt src="a/durga-d3.jpg" alt="Durga, close detail 2" data-v="Durga, detailing">
-        <img class="tilt" data-tilt src="a/durga-d2.jpg" alt="Durga, close detail 3" data-v="Durga, detailing">
+        <img class="tilt" data-tilt data-src="a/durga-d1.webp" alt="Durga, close detail 1" data-v="Durga, detailing">
+        <img class="tilt" data-tilt data-src="a/durga-d3.webp" alt="Durga, close detail 2" data-v="Durga, detailing">
+        <img class="tilt" data-tilt data-src="a/durga-d2.webp" alt="Durga, close detail 3" data-v="Durga, detailing">
       </div>
     </div>
   </div>
-  <img src="a/durga.jpg" alt="" data-v="Durga" id="durgaFull" hidden>
+  <img data-src="a/durga.webp" alt="" data-v="Durga" id="durgaFull" hidden>
 </section>
 
 <section class="pg bleed dark" id="rings" aria-label="Durga detailing" data-par>
-  <div class="pan"><img src="a/durga-d2.jpg" alt="Durga detailing, close-up of concentric patterns" data-v="Durga, detailing"></div>
+  <div class="pan"><img data-src="a/durga-d2.webp" alt="Durga detailing, close-up of concentric patterns" data-v="Durga, detailing"></div>
   <div class="folio">Durga</div>
   <div class="tag"><h3>Durga, detailing</h3><p>Ring inside ring inside ring. Move around to look.</p></div>
 </section>
@@ -474,13 +484,13 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
     <h2>Mandala<i>One centre, endless rings.</i></h2>
     <div class="meta"><p class="do" style="margin:0">Grab it and spin.</p><div class="rpm"><span id="rpm">0</span><small>turns</small></div></div>
   </div>
-  <div class="circ" id="circ" data-ng><img src="a/mandala.jpg" alt="Mandala, a circular pattern drawing in black ink"></div>
+  <div class="circ" id="circ" data-ng><img data-src="a/mandala.webp" alt="Mandala, a circular pattern drawing in black ink"></div>
 </section>
 
 <section class="pg vase" id="vase" aria-label="Flower vase" data-par>
   <div class="word" aria-hidden="true"><span>Flower</span><span>vase</span></div>
   <div class="folio" style="color:#777">Flower vase</div>
-  <div class="v"><img src="a/vase.webp" alt="Flower vase hand-painted with black and white fish and paisley patterns" data-v="Flower vase"></div>
+  <div class="v"><img data-src="a/vase.webp" alt="Flower vase covered in black and white fish and paisley patterns" data-v="Flower vase"></div>
   <div class="sh" aria-hidden="true"></div>
   <p class="cap">Flower vase. Pattern art off the page, wrapped round fish, waves and paisleys.</p>
 </section>
@@ -490,61 +500,61 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
   <div class="r">
     <div class="folio">Calendar 2025</div>
     <div class="yr2" aria-hidden="true">20<span>25</span></div>
-    <div><h2>Calendar 2025</h2><p class="cap" style="margin:8px 0 14px">A desk calendar with a new mandala for every month. Drag the prints around the desk.</p><button class="pill" id="shuffle"><span class="d"></span>Shuffle the desk</button></div>
+    <div><h2>Calendar 2025</h2><p class="cap" style="margin:8px 0 14px">A desk calendar built around her pattern art. Drag the prints around the desk.</p><button class="pill" id="shuffle"><span class="d"></span>Shuffle the desk</button></div>
   </div>
 </section>
 
 <section class="pg cd" id="calendar-detailing" aria-label="Calendar detailing">
   <div class="folio">Calendar detailing</div>
-  <figure class="a tilt" data-tilt><img class="fill" src="a/cal-mandala.jpg" alt="Calendar detailing, large mandala" data-v="Calendar detailing"><figcaption>Calendar detailing</figcaption></figure>
-  <figure class="tilt" data-tilt><img class="fill" src="a/cal-strip.jpg" alt="Calendar month pages" data-v="Calendar detailing, month pages" style="object-position:left"><figcaption>Month pages</figcaption></figure>
-  <figure class="tilt" data-tilt><img class="fill" src="a/cal-trio.jpg" alt="Three calendar mandalas" data-v="Calendar detailing, three mandalas"><figcaption>Three mandalas</figcaption></figure>
+  <figure class="a tilt" data-tilt><img class="fill" data-src="a/cal-mandala.webp" alt="Calendar detailing, large mandala" data-v="Calendar detailing"><figcaption>Calendar detailing</figcaption></figure>
+  <figure class="tilt" data-tilt><img class="fill" data-src="a/cal-strip.webp" alt="Calendar month pages" data-v="Calendar detailing, month pages" style="object-position:left"><figcaption>Month pages</figcaption></figure>
+  <figure class="tilt" data-tilt><img class="fill" data-src="a/cal-trio.webp" alt="Three calendar mandalas" data-v="Calendar detailing, three mandalas"><figcaption>Three mandalas</figcaption></figure>
 </section>
 
 <section class="pg orn" id="ornament" aria-label="Calendar ornament">
   <div class="folio">Calendar detailing</div>
   <h2>The <b>ornament</b></h2>
   <div class="row">
-    <p>A border piece for the calendar, drawn to sit above the month's mandalas.</p>
-    <div class="tilt" data-tilt><img class="fit" src="a/cal-border.jpg" alt="Calendar ornament above three mandalas" data-v="Calendar detailing, ornament"></div>
-    <p>Symmetry first, then the fill, line by line.</p>
+    <p>Two ornamental pieces from the calendar artwork.</p>
+    <div class="tilt" data-tilt><img class="fit" data-src="a/cal-border.webp" alt="Two symmetrical ornament drawings from the calendar" data-v="Calendar detailing, ornament"></div>
+    <p>Tap to see them full size.</p>
   </div>
 </section>
 
 <section class="pg gl gift" id="gift-box" aria-label="Mini jewellery and gift box">
   <div class="folio">Mini jewellery / gift box</div>
-  <div class="head"><h2>Gift <i>box</i></h2><p>A mini jewellery box with a hand-drawn lid.</p></div>
-  <figure class="tilt" data-tilt><img class="fill" src="a/giftbox.jpg" alt="Gift box seen from above" data-v="Mini jewellery / gift box"></figure>
-  <figure class="tilt" data-tilt><img class="fill" src="a/giftbox-flat.jpg" alt="Gift box with flowers and a scarf" data-v="Mini jewellery / gift box"></figure>
+  <div class="head"><h2>Gift <i>box</i></h2><p>Pattern art set into the lid of a mini jewellery box.</p></div>
+  <figure class="tilt" data-tilt><img class="fill" data-src="a/giftbox.webp" alt="Gift box seen from above" data-v="Mini jewellery / gift box"></figure>
+  <figure class="tilt" data-tilt><img class="fill" data-src="a/giftbox-flat.webp" alt="Gift box with flowers and a scarf" data-v="Mini jewellery / gift box"></figure>
 </section>
 
 <section class="pg dark gl bm" id="bookmarks" aria-label="Bookmarks">
   <div class="folio">Bookmarks</div>
-  <figure class="tilt" data-tilt><img class="fill" src="a/bookmarks.jpg" alt="Two pattern bookmarks" data-v="Bookmarks"></figure>
+  <figure class="tilt" data-tilt><img class="fill" data-src="a/bookmarks.webp" alt="Two pattern bookmarks" data-v="Bookmarks"></figure>
   <div class="head"><h2>Book<i>marks</i></h2><p>Long, narrow patterns made to live between pages.</p></div>
-  <figure class="tilt" data-tilt><img class="fill" src="a/bookmark-draw.jpg" alt="Bookmark being drawn with fine pens" data-v="Bookmarks, in progress"></figure>
+  <figure class="tilt" data-tilt><img class="fill" data-src="a/bookmark-draw.webp" alt="Bookmark being drawn with fine pens" data-v="Bookmarks, in progress"></figure>
 </section>
 
 <section class="pg mini" id="mini" aria-label="Mini pattern artwork">
   <div class="numb" aria-hidden="true">mini</div>
   <div class="folio">Mini pattern artwork</div>
   <div class="head" style="position:relative;z-index:1;justify-content:center"><h2>Mini pattern <i>artwork</i></h2><p>Small enough to hold between two fingers. Press and hold to see how much is packed in.</p></div>
-  <div class="hold" id="hold" data-ng><img src="a/mini.jpg" alt="Hand holding a miniature pattern artwork"><span class="badge">Press and hold</span></div>
+  <div class="hold" id="hold" data-ng><img data-src="a/mini.webp" alt="Hand holding a miniature pattern artwork"><span class="badge">Press and hold</span></div>
 </section>
 
 <section class="pg gl det" id="process" aria-label="Detailing">
   <div class="folio">Detailing</div>
-  <figure class="x tilt" data-tilt><img class="fill" src="a/leaves.jpg" alt="Flowing leaf pattern drawing" data-v="Leaves"></figure>
-  <figure class="tilt" data-tilt><img class="fill" src="a/detail-pen.jpg" alt="Pattern drawing with fine pens" data-v="Detailing"></figure>
-  <div class="head hd3"><h2>The <i>process</i></h2><p>Fine pens, steady hands, no shortcuts.</p></div>
-  <figure class="tilt" data-tilt><img class="fill" src="a/paisley.jpg" alt="Paisley drawing on the desk with pens and glasses" data-v="Paisley on the desk"></figure>
+  <figure class="x tilt" data-tilt><img class="fill" data-src="a/leaves.webp" alt="Flowing leaf pattern drawing" data-v="Leaves"></figure>
+  <figure class="tilt" data-tilt><img class="fill" data-src="a/detail-pen.webp" alt="Pattern drawing with fine pens" data-v="Detailing"></figure>
+  <div class="head hd3"><h2>The <i>process</i></h2><p>Fine pens on paper.</p></div>
+  <figure class="tilt" data-tilt><img class="fill" data-src="a/paisley.webp" alt="Paisley drawing on the desk with pens and glasses" data-v="Paisley on the desk"></figure>
 </section>
 
 <section class="pg draw noprint" id="your-turn" aria-label="Your turn: draw a mandala">
   <div class="folio">Your turn</div>
   <div class="txt">
     <h2>Your turn.<i>Draw a mandala.</i></h2>
-    <p>Every line you draw is mirrored round the centre, the way a mandala grows. It takes Saranya days. It takes you seconds.</p>
+    <p>Every line you draw is mirrored round the centre.</p>
     <div class="tools">
       <span class="lbl">Mirrors</span>
       <div class="grp" id="segs"><button class="pill" data-s="6">6</button><button class="pill on" data-s="12">12</button><button class="pill" data-s="18">18</button></div>
@@ -567,7 +577,7 @@ dialog .nv{display:flex;justify-content:center;align-items:center;gap:12px;font-
     </ul>
     <p class="fine">© Saranya Ganguly. All artwork is the artist's own.</p>
   </div>
-  <div class="pic"><img src="a/pen-mandala.webp" alt="Mandala drawing with a fine pen resting on it" data-v="Detailing"></div>
+  <div class="pic"><img data-src="a/pen-mandala-2.webp" alt="Mandala drawing with a fine pen resting on it" data-v="Detailing"></div>
 </section>
 
 </main>
@@ -607,13 +617,13 @@ const upd=()=>{const pg=pages[cur];document.documentElement.style.setProperty('-
 const go=(i,x,y)=>{
   i=Math.max(0,Math.min(N-1,i));if(i===cur||busy)return;
   const from=pages[cur],to=pages[i];x=x??last.x;y=y??last.y;
-  if(RM){from.classList.remove('on');to.classList.add('on');cur=i;upd();return}
+  if(RM){from.classList.remove('on');to.classList.add('on');cur=i;upd();near();return}
   busy=true;to.classList.add('in');
   const R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
   const a=to.animate([{clipPath:`circle(0px at ${x}px ${y}px)`},{clipPath:`circle(${R}px at ${x}px ${y}px)`}],{duration:780,easing:'cubic-bezier(.75,0,.2,1)'});
   from.animate([{transform:'scale(1)',opacity:1},{transform:'scale(.95)',opacity:.55}],{duration:780,easing:'cubic-bezier(.75,0,.2,1)'});
   a.onfinish=()=>{from.classList.remove('on');to.classList.remove('in');to.classList.add('on');busy=false};
-  cur=i;upd();
+  cur=i;upd();near();
 };
 const nextBtnPos=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2]};
 $('pv').addEventListener('click',()=>go(cur-1,...nextBtnPos($('pv'))));
@@ -647,6 +657,16 @@ upd();
 if(!fine)setTimeout(()=>{$('swipe').classList.add('show');setTimeout(()=>$('swipe').classList.remove('show'),3500)},2500);
 const active=el=>pages[cur]===el.closest('.pg');
 
+/* ---------- picture loader: current page first, then its neighbours, then the rest ---------- */
+const loads=new Map();
+const loadImg=i=>{if(!loads.has(i))loads.set(i,new Promise(r=>{const ok=()=>{(i.decode?i.decode():Promise.resolve()).catch(()=>{}).then(()=>{i.classList.add('ok');r()})};
+  let tries=0;i.onload=ok;i.onerror=()=>{if(tries++<2)setTimeout(()=>{i.src=i.dataset.src+'?r='+tries},900);else r()};i.src=i.dataset.src}));return loads.get(i)};
+const loadPage=p=>{const w=[...p.querySelectorAll('img[data-src]')].map(loadImg);if(!w.length)return Promise.resolve();
+  if(!p.dataset.ready)p.classList.add('wait');return Promise.all(w).then(()=>{p.dataset.ready=1;p.classList.remove('wait')})};
+const near=()=>Promise.all([cur,cur+1,cur-1].filter(i=>pages[i]).map(i=>loadPage(pages[i])));
+if(cur>0)near();
+const loadRest=async()=>{await near();for(const p of pages)await loadPage(p);document.documentElement.dataset.loaded=1};
+
 /* ---------- custom cursor ---------- */
 const c1=$('cur'),c2=$('cur2');let mx=-99,my=-99,cx=-99,cy=-99;
 addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;c1.style.transform=`translate(${mx-4}px,${my-4}px)`;
@@ -659,9 +679,11 @@ const fillPaper=()=>{const r=sc.getBoundingClientRect();dpr=Math.min(1.5,deviceP
   sx2.globalCompositeOperation='source-over';sx2.fillStyle='#f4f1ea';sx2.fillRect(0,0,sc.width,sc.height);
   sx2.strokeStyle='rgba(13,13,13,.06)';sx2.lineWidth=1;for(let x=0;x<sc.width;x+=28*dpr){sx2.beginPath();sx2.moveTo(x,0);sx2.lineTo(x,sc.height);sx2.stroke()}};
 let lx=null,ly=null;
-const brush=(x,y)=>{const r=Math.max(46,Math.min(innerWidth,innerHeight)*.09)*dpr;sx2.globalCompositeOperation='destination-out';
-  const steps=lx==null?1:Math.ceil(Math.hypot(x-lx,y-ly)/(r*.25));for(let i=1;i<=steps;i++){const px=lx==null?x:lx+(x-lx)*i/steps,py=ly==null?y:ly+(y-ly)*i/steps;
-  const g=sx2.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.6,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');sx2.fillStyle=g;sx2.beginPath();sx2.arc(px,py,r,0,7);sx2.fill()}lx=x;ly=y};
+let stamp=null,sr=0;
+const brush=(x,y)=>{const r=Math.round(Math.max(46,Math.min(innerWidth,innerHeight)*.09)*dpr);
+  if(sr!==r){sr=r;stamp=document.createElement('canvas');stamp.width=stamp.height=r*2;const k=stamp.getContext('2d'),g=k.createRadialGradient(r,r,0,r,r,r);g.addColorStop(0,'#000');g.addColorStop(.6,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');k.fillStyle=g;k.fillRect(0,0,r*2,r*2)}
+  sx2.globalCompositeOperation='destination-out';const n=lx==null?1:Math.max(1,Math.ceil(Math.hypot(x-lx,y-ly)/(r*.25)));
+  for(let i=1;i<=n;i++)sx2.drawImage(stamp,(lx==null?x:lx+(x-lx)*i/n)-r,(ly==null?y:ly+(y-ly)*i/n)-r);lx=x;ly=y};
 const scp=e=>{const r=sc.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
 sc.addEventListener('pointermove',e=>{if(!cready)return;if(e.pointerType==='mouse'||e.buttons){brush(...scp(e))}});
 sc.addEventListener('pointerdown',e=>{if(!cready)return;lx=ly=null;brush(...scp(e))});
@@ -671,13 +693,13 @@ sc.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
 const demo=()=>{if(RM){sc.style.opacity=.0;return}let t=0;const W=sc.width,H=sc.height;lx=ly=null;
   const step=()=>{t+=.022;const ph=innerWidth<innerHeight,x=W*(.5+.36*Math.sin(t*2.1)),y=H*(ph?.62+.26*Math.sin(t*3.3+1):.5+.34*Math.sin(t*3.3+1));brush(x,y);if(t<2.4)requestAnimationFrame(step);else lx=ly=null};step()};
 fillPaper();
-const cimg=new Image();let cready=false;const cgo=()=>{if(cready)return;cready=true;setTimeout(demo,300)};cimg.onload=cgo;cimg.onerror=cgo;cimg.src='a/cover-3.jpg';if(cimg.complete&&cimg.naturalWidth)cgo();
+const cimg=new Image();let cready=false;$('cover').classList.add('wait');const cgo=()=>{if(cready)return;cready=true;$('cover').classList.remove('wait');setTimeout(demo,150);loadRest()};cimg.onload=cgo;cimg.onerror=cgo;cimg.src='a/cover.webp';if(cimg.complete&&cimg.naturalWidth)cgo();
 const roC=new ResizeObserver(()=>{if(covered){fillPaper()}});roC.observe(sc);
 $('uncover').addEventListener('click',()=>{covered=!covered;sc.style.transition='opacity .8s';sc.style.opacity=covered?1:0;if(covered){fillPaper();demo()}
   $('uncover').lastChild.textContent=covered?'Draw to uncover · show all':'Cover it again'});
 
 /* ---------- contents ---------- */
-const works=[['Look closer','Magnify','detail','a/eyes.jpg'],['Durga','Torch','durga','a/durga.jpg'],['Mandala','Spin','mandala','a/mandala.jpg'],['Flower vase','Tilt','vase','a/vase.webp'],['Calendar 2025','Drag','calendar','a/cal-desk.jpg'],['Gift box','Mini jewellery box','gift-box','a/giftbox.jpg'],['Bookmarks','Print','bookmarks','a/bookmarks.jpg'],['Mini pattern','Hold','mini','a/mini.jpg'],['Your turn','Draw','your-turn','a/pen-mandala.webp'],['Contact','Say hello','contact','a/pen-mandala.webp']];
+const works=[['Look closer','Magnify','detail','a/eyes.webp'],['Durga','Torch','durga','a/durga.webp'],['Mandala','Spin','mandala','a/mandala.webp'],['Flower vase','Tilt','vase','a/vase.webp'],['Calendar 2025','Drag','calendar','a/cal-desk.webp'],['Gift box','Mini jewellery box','gift-box','a/giftbox.webp'],['Bookmarks','Print','bookmarks','a/bookmarks.webp'],['Mini pattern','Hold','mini','a/mini.webp'],['Your turn','Draw','your-turn','a/pen-mandala-2.webp'],['Contact','Say hello','contact','a/pen-mandala-2.webp']];
 $('list').innerHTML=works.map(w=>{const i=pages.findIndex(p=>p.id===w[2]);return`<li><button data-go="${i}" data-img="${w[3]}"><span class="n">${pad2(i+1)}</span><span class="t">${w[0]}</span><span class="k">${w[1]}</span></button></li>`}).join('');
 const peek=$('peek');
 document.querySelectorAll('#list button').forEach(b=>{
@@ -704,7 +726,7 @@ const par=t=>{
   const p=pages[cur];
   if(!fine&&!dragging){pxv=Math.sin(t/2400)*.35;pyv=Math.cos(t/3100)*.3}
   if(Math.abs(pxv-lpx)+Math.abs(pyv-lpy)<.002&&lpc===cur)return;lpx=pxv;lpy=pyv;lpc=cur;
-  if(p.id==='rings'){p.querySelector('.pan').style.setProperty('--px',(-pxv*6)+'%');p.querySelector('.pan').style.setProperty('--py',(-pyv*6)+'%')}
+  if(p.id==='rings'){p.querySelector('.pan').style.setProperty('--px',(-pxv*24).toFixed(1)+'px');p.querySelector('.pan').style.setProperty('--py',(-pyv*24).toFixed(1)+'px')}
   if(p.id==='vase'){p.style.setProperty('--px',(pxv*30).toFixed(1)+'px');p.style.setProperty('--py',(pyv*20).toFixed(1)+'px');
     const v=p.querySelector('.v');v.style.setProperty('--ry',(pxv*36)+'deg');v.style.setProperty('--rx',(-pyv*16)+'deg')}
   if(p.id==='durga'){p.querySelector('.ghost').style.setProperty('--px',(-pxv*40)+'px');p.querySelector('.ghost').style.setProperty('--py',(-pyv*30)+'px')}
@@ -712,7 +734,7 @@ const par=t=>{
 
 /* ---------- 4 loupe ---------- */
 const stage=$('stage'),lens=$('lens'),lpic=$('lpic');let Z=3;
-lens.style.backgroundImage=`url(${lpic.src})`;
+lens.style.backgroundImage=`url(${lpic.dataset.src})`;
 let lpos=[.62,.38];
 const place=(x,y)=>{const r=lpic.getBoundingClientRect();if(!r.width)return;
   x=Math.max(0,Math.min(r.width,x-r.left));y=Math.max(0,Math.min(r.height,y-r.top));lpos=[x/r.width,y/r.height];
@@ -722,7 +744,7 @@ const place=(x,y)=>{const r=lpic.getBoundingClientRect();if(!r.width)return;
 const replace=()=>{const r=lpic.getBoundingClientRect();place(r.left+r.width*lpos[0],r.top+r.height*lpos[1])};
 stage.addEventListener('pointermove',e=>place(e.clientX,e.clientY));
 stage.addEventListener('pointerdown',e=>place(e.clientX,e.clientY));
-stage.addEventListener('wheel',e=>{Z=Math.max(1.5,Math.min(7,Z+(e.deltaY<0?.5:-.5)));replace();syncZ()},{passive:true});
+stage.addEventListener('wheel',e=>{Z=Math.max(1.5,Math.min(4,Z+(e.deltaY<0?.5:-.5)));replace();syncZ()},{passive:true});
 const syncZ=()=>document.querySelectorAll('#zoomer .pill').forEach(b=>b.classList.toggle('on',+b.dataset.z===Z));
 document.querySelectorAll('#zoomer .pill').forEach(b=>b.addEventListener('click',()=>{Z=+b.dataset.z;replace();syncZ()}));
 lpic.complete?replace():lpic.addEventListener('load',replace);
@@ -752,12 +774,12 @@ const spinTick=()=>{if(pages[cur].id!=='mandala')return;if(!drag){vel*=.985;if(M
 
 /* ---------- 9 calendar desk: drag prints ---------- */
 const desk=$('desk');
-const prints=[['a/cal-desk.jpg','Desk calendar',1],['a/cal-mandala.jpg','Detailing',1.15],['a/cal-strip.jpg','Month pages',1.25],['a/cal-border.jpg','Ornament',.8],['a/cal-trio.jpg','Three mandalas',1.1]];
-desk.insertAdjacentHTML('beforeend',prints.map(p=>`<div class="card" style="--k:${p[2]}"><img src="${p[0]}" alt="Calendar 2025: ${p[1]}" data-v="Calendar 2025, ${p[1].toLowerCase()}"><span>${p[1]}</span></div>`).join(''));
+const prints=[['a/cal-desk.webp','Desk calendar',1],['a/cal-mandala.webp','Detailing',1.15],['a/cal-strip.webp','Month pages',1.25],['a/cal-border.webp','Ornament',.8],['a/cal-trio.webp','Three mandalas',1.1]];
+desk.insertAdjacentHTML('beforeend',prints.map(p=>`<div class="card" style="--k:${p[2]}"><img data-src="${p[0]}" alt="Calendar 2025: ${p[1]}" data-v="Calendar 2025, ${p[1].toLowerCase()}"><span>${p[1]}</span></div>`).join(''));
 const cards=[...desk.querySelectorAll('.card')];let zTop=10;
 const deal=()=>{const W=desk.clientWidth,H=desk.clientHeight,base=Math.min(W,H)*.48;
   cards.forEach((c,i)=>{c.style.setProperty('--w',Math.round(base*parseFloat(c.style.getPropertyValue('--k')))+'px');
-    c.style.left=(18+Math.random()*64)+'%';c.style.top=(22+Math.random()*56)+'%';c.style.setProperty('--r',(Math.random()*24-12).toFixed(1)+'deg');c.style.zIndex=++zTop})};
+    c.style.left=(28+Math.random()*44)+'%';c.style.top=(24+Math.random()*40)+'%';c.style.setProperty('--r',(Math.random()*24-12).toFixed(1)+'deg');c.style.zIndex=++zTop})};
 cards.forEach(c=>{let ox=0,oy=0,moved=0;
   c.addEventListener('pointerdown',e=>{c.setPointerCapture(e.pointerId);c.classList.add('drag');c.style.zIndex=++zTop;const r=desk.getBoundingClientRect();
     ox=e.clientX-(parseFloat(c.style.left)/100*r.width+r.left);oy=e.clientY-(parseFloat(c.style.top)/100*r.height+r.top);moved=0;dragging=true});
@@ -818,18 +840,18 @@ addEventListener('pointerdown',first,true);addEventListener('keydown',first,true
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&!aud.paused){aud.pause();aud.dataset.resume=1}else if(!document.hidden&&aud.dataset.resume){aud.dataset.resume='';aud.play().catch(()=>{})}});
 
 /* ---------- main loop ---------- */
-const loop=t=>{if(!RM){par(t);torchTick(t);spinTick()}if(fine){cx+=(mx-cx)*.18;cy+=(my-cy)*.18;c2.style.left=cx+'px';c2.style.top=cy+'px'}requestAnimationFrame(loop)};
+const loop=t=>{if(!RM){par(t);torchTick(t);spinTick()}if(fine){cx+=(mx-cx)*.35;cy+=(my-cy)*.35;c2.style.transform=`translate(${cx}px,${cy}px) translate(-50%,-50%)`}requestAnimationFrame(loop)};
 if(RM){torch.style.setProperty('--x','50%');torch.style.setProperty('--y','40%')}
 requestAnimationFrame(loop);
 
 /* ---------- full-size viewer ---------- */
 const dlg=$('dlg'),di=$('di');let pics=[],vi=0;
-const show=i=>{vi=(i+pics.length)%pics.length;const p=pics[vi];if(typeof unzoom==='function')unzoom();di.src=p.src;di.alt=p.alt;$('dt').textContent=p.dataset.v};
+const show=i=>{vi=(i+pics.length)%pics.length;const p=pics[vi];if(typeof unzoom==='function')unzoom();di.src=p.dataset.src||p.src;di.alt=p.alt;$('dt').textContent=p.dataset.v};
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-v]')||e.target.closest('.card')?.querySelector('[data-v]');if(!t||dlg.contains(t))return;
   const card=t.closest('.card');if(card&&card.dataset.moved==='1')return;
   pics=[...document.querySelectorAll('img[data-v]')].filter(x=>!dlg.contains(x)&&x.id!=='durgaFull'||x===t);
-  pics=pics.filter((x,i,a)=>a.findIndex(y=>y.src===x.src)===i||x===t);
+  pics=pics.filter((x,i,a)=>a.findIndex(y=>(y.dataset.src||y.src)===(x.dataset.src||x.src))===i||x===t);
   show(Math.max(0,pics.indexOf(t)));dlg.showModal();
 });
 const dpic=$('dpic');let zoomed=false,pan=null,panMoved=0;
