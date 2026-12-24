@@ -10,6 +10,7 @@
 <meta property="og:description" content="An interactive portfolio of black-and-white pattern artworks.">
 <meta property="og:image" content="a/mandala.jpg">
 <meta name="theme-color" content="#0d0d0d">
+<link rel="preload" as="image" href="a/cover.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
@@ -87,7 +88,7 @@ button{font:inherit;color:inherit}
 
 /* 1 cover: draw to uncover */
 .cover{padding:0;background:#fff}
-.cover .art{position:absolute;inset:0;background:#fff url(a/leaves.jpg) center/min(110vmax,1600px) repeat}
+.cover .art{position:absolute;inset:0;background:#fff url(a/cover.jpg) center/cover no-repeat}
 .cover canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
 .cover .t{position:absolute;left:var(--g);top:calc(var(--g) + 8px);right:var(--g);bottom:calc(var(--bar) + var(--g)*.5);display:flex;flex-direction:column;justify-content:space-between;pointer-events:none;color:#fff;mix-blend-mode:difference}
 .cover .kick{font-size:15px;display:flex;justify-content:space-between;gap:12px}
@@ -659,14 +660,15 @@ const brush=(x,y)=>{const r=Math.max(46,Math.min(innerWidth,innerHeight)*.09)*dp
   const steps=lx==null?1:Math.ceil(Math.hypot(x-lx,y-ly)/(r*.25));for(let i=1;i<=steps;i++){const px=lx==null?x:lx+(x-lx)*i/steps,py=ly==null?y:ly+(y-ly)*i/steps;
   const g=sx2.createRadialGradient(px,py,0,px,py,r);g.addColorStop(0,'rgba(0,0,0,1)');g.addColorStop(.6,'rgba(0,0,0,.9)');g.addColorStop(1,'rgba(0,0,0,0)');sx2.fillStyle=g;sx2.beginPath();sx2.arc(px,py,r,0,7);sx2.fill()}lx=x;ly=y};
 const scp=e=>{const r=sc.getBoundingClientRect();return[(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]};
-sc.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'||e.buttons){brush(...scp(e))}});
-sc.addEventListener('pointerdown',e=>{lx=ly=null;brush(...scp(e))});
+sc.addEventListener('pointermove',e=>{if(!cready)return;if(e.pointerType==='mouse'||e.buttons){brush(...scp(e))}});
+sc.addEventListener('pointerdown',e=>{if(!cready)return;lx=ly=null;brush(...scp(e))});
 sc.addEventListener('pointerleave',()=>{lx=ly=null});
 sc.addEventListener('pointerup',()=>{lx=ly=null});
 sc.addEventListener('touchmove',e=>{e.preventDefault()},{passive:false});
 const demo=()=>{if(RM){sc.style.opacity=.0;return}let t=0;const W=sc.width,H=sc.height;lx=ly=null;
   const step=()=>{t+=.022;const ph=innerWidth<innerHeight,x=W*(ph?.5+.38*Math.sin(t*2.1):.68+.26*Math.sin(t*2.1)),y=H*(ph?.62+.26*Math.sin(t*3.3+1):.5+.34*Math.sin(t*3.3+1));brush(x,y);if(t<2.4)requestAnimationFrame(step);else lx=ly=null};step()};
-fillPaper();setTimeout(demo,500);
+fillPaper();
+const cimg=new Image();let cready=false;const cgo=()=>{if(cready)return;cready=true;setTimeout(demo,300)};cimg.onload=cgo;cimg.onerror=()=>{cready=true};cimg.src='a/cover.jpg';if(cimg.complete&&cimg.naturalWidth)cgo();
 const roC=new ResizeObserver(()=>{if(covered){fillPaper()}});roC.observe(sc);
 $('uncover').addEventListener('click',()=>{covered=!covered;sc.style.transition='opacity .8s';sc.style.opacity=covered?1:0;if(covered){fillPaper();demo()}
   $('uncover').lastChild.textContent=covered?'Draw to uncover · show all':'Cover it again'});
